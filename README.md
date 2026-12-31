@@ -2,6 +2,8 @@
 
 笺注是一款 Windows 本地优先的古文划词注音与精读摘抄工具。在 Readest、Reeden、WPS、Typora、代码编辑器等任意能选中文字的软件里选中古文，按全局热键，光标旁就会弹出精读浮窗：
 
+> 官网：[https://anningzxd.github.io/jianzhu/](https://anningzxd.github.io/jianzhu/) · GitHub：[anningzxd/jianzhu](https://github.com/anningzxd/jianzhu)
+
 - 原文逐字标注带声调的拼音（拼音在汉字上方）
 - AI 结合语境判断多音字、通假字读音，解释关键词语并串讲全句
 - 点击任意汉字查看本地词典的读音、义项与书证
@@ -33,10 +35,10 @@
 
 ## 直接运行
 
-仓库的 `release/` 目录下已放置构建好的 Windows 版本（该目录被 `.gitignore` 忽略，重新构建后会更新）：
+仓库的 `release/` 目录下已放置构建好的 Windows 版本（该目录被 `.gitignore` 忽略，重新构建后会更新），也可以直接前往 [GitHub Releases](https://github.com/anningzxd/jianzhu/releases) 下载：
 
-- **安装版**：`release\笺注_0.1.9_x64-setup.exe`
-- **便携版**：解压 `release\笺注_0.1.9_portable.zip`，保持 `笺注.exe` 与 `dict.sqlite` 在同一目录，双击即可使用，无需安装。
+- **安装版**：`release\笺注_0.1.9_x64-setup.exe`（[GitHub 下载](https://github.com/anningzxd/jianzhu/releases/download/v0.1.9/Jianzhu_0.1.9_x64-setup.exe)）
+- **便携版**：解压 `release\笺注_0.1.9_portable.zip`，保持 `笺注.exe` 与 `dict.sqlite` 在同一目录，双击即可使用，无需安装（[GitHub 下载](https://github.com/anningzxd/jianzhu/releases/download/v0.1.9/Jianzhu_0.1.9_portable.zip)）。
 
 首次打开还没有配置 AI 接口，此时划词仍会给出本地词典读音与释义；配置 API Key 后即可启用语境校音、解词与串讲。
 

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>笺注 · 古文注音与精读助手</title>
+    <meta
+      name="description"
+      content="笺注是一款 Windows 本地优先的古文划词注音与精读摘抄工具。在任意软件中选中古文，按 Alt+Q 即可查看逐字拼音、AI 语境释义与本地词典详解，并一键注音写回 Markdown。"
+    />
+    <meta name="theme-color" content="#f7f1e6" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="笺注" />
+    <meta property="og:title" content="笺注 · 古文注音与精读助手" />
+    <meta
+      property="og:description"
+      content="Windows 本地优先的古文划词注音与精读摘抄工具：Alt+Q 划词浮窗、逐字拼音、AI 语境释义、离线词典与一键注音写回 Markdown。"
+    />
+    <meta property="og:url" content="https://anningzxd.github.io/jianzhu/" />
+    <meta property="og:image" content="https://anningzxd.github.io/jianzhu/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="笺注 · 古文注音与精读助手" />
+    <meta
+      name="twitter:description"
+      content="Windows 本地优先的古文划词注音与精读摘抄工具。"
+    />
+    <meta name="twitter:image" content="https://anningzxd.github.io/jianzhu/assets/og-card.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="笺注 首页">
+          <img class="brand-icon" src="assets/icon-192.png" width="40" height="40" alt="" />
+          <span class="brand-text">
+            <strong>笺注</strong>
+            <small>古文注音与精读助手</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="页面导航">
+          <a href="#features">功能</a>
+          <a href="#preview">界面</a>
+          <a href="#how">上手</a>
+          <a href="#download">下载</a>
+          <a href="https://github.com/anningzxd/jianzhu" target="_blank" rel="noopener">
+            GitHub
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        </nav>
+
+        <a class="btn btn-primary btn-small header-cta" href="#download">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          下载 Windows 版
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================== Hero ============================== -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Windows 桌面应用 · 本地优先</span>
+            <h1>读古文，<em>逐字正音</em>，<br />按句意释义。</h1>
+            <p class="lead">
+              笺注是一款本地优先的古文划词注音与精读摘抄工具。在任意能选中文字的软件里选中古文，按下
+              <span class="keys"><kbd>Alt</kbd><kbd>Q</kbd></span
+              >，逐字拼音、语境释义与词典详解便在浮窗中呈现。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#download">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                下载 Windows 版
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#preview">查看界面</a>
+            </div>
+            <ul class="hero-meta" aria-label="应用信息">
+              <li>版本 v0.1.9</li>
+              <li>Windows 10 / 11 64 位</li>
+              <li>安装包约 19 MB</li>
+              <li>MIT 开源</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <figure class="window-frame hero-frame">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window-title">笺注 · 划词浮窗</span>
+                <span class="window-tag">Alt + Q</span>
+              </div>
+              <img
+                src="screenshots/popup.png"
+                width="1660"
+                height="840"
+                alt="笺注划词浮窗：在 ArcMD 中选中“学而时习之，不亦说乎？有朋自远方来，不亦乐乎？”，浮窗显示逐字拼音、通假字“说”与词语“不亦”的释义"
+              />
+            </figure>
+            <div class="float-card float-card-a" aria-hidden="true">
+              <span class="float-py">yuè</span>
+              <span class="float-hz">说</span>
+              <span class="float-tag">通假字</span>
+            </div>
+            <div class="float-card float-card-b" aria-hidden="true">
+              <span class="float-seal">笺</span>
+              <span>本地词典 · 离线可用</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <ul class="hero-strip" aria-label="核心特点">
+            <li>
+              <strong>逐字拼音</strong>
+              <span>拼音在汉字上方，多音字按语境校音</span>
+            </li>
+            <li>
+              <strong>语境释义</strong>
+              <span>关键词、通假字与整句白话串讲</span>
+            </li>
+            <li>
+              <strong>一键注音</strong>
+              <span>把拼音写回 Markdown，只改选中的那一处</span>
+            </li>
+            <li>
+              <strong>本地优先</strong>
+              <span>离线词典与摘抄保存在你的电脑上</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================== Features ============================== -->
+      <section class="section" id="features">
+        <div class="container">
+          <header class="section-head">
+            <span class="eyebrow">功能</span>
+            <h2>为古文精读而生的桌面工具</h2>
+            <p>从取词、注音、释义到摘抄和写回，一条顺手的精读流程。</p>
+          </header>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
+                  <path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 14h.01M9.5 14h.01M13 14h.01M16.5 14h.01" />
+                </svg>
+              </div>
+              <h3>Alt+Q 划词浮窗</h3>
+              <p>
+                在 ArcMD、Readest、WPS、Typora、VS Code 等任意能选中文字的软件里选中古文，按下热键即可弹出注音浮窗；浮窗可拖动，不打断阅读。
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon warm">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 9v6h3l5 4V5L7 9H4Z" />
+                  <path d="M16 9.5a3.5 3.5 0 0 1 0 5" />
+                  <path d="M18.5 7a7 7 0 0 1 0 10" />
+                </svg>
+              </div>
+              <h3>逐字注音 · 语境校音</h3>
+              <p>
+                拼音标在汉字上方。本地词典先给出候选读音，AI 再结合句意判断多音字与通假字，例如“不亦说乎”的“说”读作
+                <strong>yuè</strong>，通“悦”。
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon green">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 6.5C10 4.8 7.2 4.5 4 5v13c3.2-.5 6-.2 8 1.5 2-1.7 4.8-2 8-1.5V5c-3.2-.5-6-.2-8 1.5Z" />
+                  <path d="M12 6.5v13" />
+                </svg>
+              </div>
+              <h3>语境释义与串讲</h3>
+              <p>
+                解释关键字词，标注通假字、词类活用、古今异义等，并给出整句白话串讲；点击任意汉字，还能翻检本地词典的读音、义项与书证。
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+                  <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
+                  <path d="M8 7.5h8M8 11h5" />
+                </svg>
+              </div>
+              <h3>内置离线词典</h3>
+              <p>
+                收录教育部《重編國語辭典修訂本》约 16 万条字词与 Unihan 冷僻字数据。不联网也能查音释义，断网时同样可用。
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon warm">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+                  <path d="m14.5 7.5 3 3" />
+                  <path d="M13 20h7" />
+                </svg>
+              </div>
+              <h3>一键注音写回 Markdown</h3>
+              <p>
+                在 ArcMD 中只给选中的那一处注音，光标停留在注音文字末尾；也支持 Typora、VS Code 等编辑器。可选括号拼音或 Ruby 标签。
+              </p>
+              <div class="feature-sample" aria-hidden="true">
+                <code>学（xué）</code>
+                <code>&lt;ruby&gt;学&lt;rt&gt;xué&lt;/rt&gt;&lt;/ruby&gt;</code>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon green">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6l-7-3Z" />
+                  <path d="m9 12 2.2 2.2L15.5 10" />
+                </svg>
+              </div>
+              <h3>摘抄本 · 精读页 · 本地隐私</h3>
+              <p>
+                摘抄、标签、笔记与 AI 解读保存在本机 SQLite；粘贴一段古文即可在精读页获得同样的注音与解读。API Key 使用 Windows DPAPI 加密，不写入日志。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Preview ============================== -->
+      <section class="section section-alt" id="preview">
+        <div class="container">
+          <header class="section-head">
+            <span class="eyebrow">界面</span>
+            <h2>把读到的句子留下来</h2>
+            <p>摘抄本里的每一条记录，都带着原文注音、语境解读与整句串讲，随时可以重读、补充出处与笔记。</p>
+          </header>
+
+          <figure class="screenshot-card">
+            <img
+              src="screenshots/main-window.png"
+              width="1493"
+              height="1022"
+              loading="lazy"
+              alt="笺注主窗口摘抄本界面：左侧为摘抄列表，右侧显示《论语·学而》的原文注音、通假字“说”与词语“不亦”的释义以及整句白话串讲"
+            />
+          </figure>
+          <p class="screenshot-caption">主窗口 · 摘抄本：原文注音、语境解读与整句串讲</p>
+        </div>
+      </section>
+
+      <!-- ============================== How ============================== -->
+      <section class="section" id="how">
+        <div class="container">
+          <header class="section-head">
+            <span class="eyebrow">快速上手</span>
+            <h2>三步开始精读</h2>
+          </header>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">01</span>
+              <h3>下载并运行</h3>
+              <p>运行安装包完成安装，或解压便携版直接运行 <code>笺注.exe</code>。首次使用可在「设置」中填入兼容 OpenAI 的 API 接口与 API Key。</p>
+            </li>
+            <li class="step">
+              <span class="step-num">02</span>
+              <h3>选中古文，按 Alt+Q</h3>
+              <p>在 ArcMD、阅读器或编辑器中拖选古文，按下热键即可打开注音浮窗。多音字、通假字建议尽量选中完整分句。</p>
+            </li>
+            <li class="step">
+              <span class="step-num">03</span>
+              <h3>注音、摘抄或写回</h3>
+              <p>查看 AI 语境释义，保存到摘抄本，或点击“一键注音”把带拼音的文本写回 Markdown 文档。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================== Download ============================== -->
+      <section class="section section-download" id="download">
+        <div class="container">
+          <div class="download-card">
+            <div class="download-copy">
+              <span class="eyebrow light">下载</span>
+              <h2>下载笺注 for Windows</h2>
+              <p class="download-lead">
+                当前仅提供 Windows 版本（Windows 10 / 11 64 位）。选择安装版或免安装便携版，开始你的古文精读之旅。
+              </p>
+
+              <div class="download-actions">
+                <a
+                  class="btn btn-primary btn-lg download-btn"
+                  href="https://github.com/anningzxd/jianzhu/releases/download/v0.1.9/Jianzhu_0.1.9_x64-setup.exe"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                  <span>下载安装版<small>.exe · 约 19.2 MB</small></span>
+                </a>
+                <a
+                  class="btn btn-on-dark btn-lg download-btn"
+                  href="https://github.com/anningzxd/jianzhu/releases/download/v0.1.9/Jianzhu_0.1.9_portable.zip"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                  <span>下载便携版<small>.zip · 约 28.0 MB</small></span>
+                </a>
+              </div>
+
+              <p class="download-note">
+                未配置 AI 接口时，仍可使用本地词典读音与释义；配置后即可启用语境校音、解词与串讲。所有摘抄与缓存都保存在本机，API Key 通过 Windows DPAPI 加密。
+              </p>
+
+              <div class="download-links">
+                <a href="https://github.com/anningzxd/jianzhu/releases">历史版本与更新说明</a>
+                <a href="https://github.com/anningzxd/jianzhu/issues">反馈问题</a>
+              </div>
+            </div>
+
+            <aside class="download-info" aria-label="版本信息">
+              <img src="assets/icon-192.png" width="84" height="84" alt="笺注应用图标" />
+              <h3>笺注 v0.1.9</h3>
+              <ul>
+                <li><span>系统要求</span><b>Windows 10 / 11 64 位</b></li>
+                <li><span>安装版</span><b>约 19.2 MB</b></li>
+                <li><span>便携版</span><b>约 28.0 MB</b></li>
+                <li><span>开源许可</span><b>MIT License</b></li>
+                <li><span>发布日期</span><b>2026-12-31</b></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/icon-192.png" width="40" height="40" alt="" />
+          <div>
+            <strong>笺注</strong>
+            <p>古文注音与精读助手 · 本地优先，数据保存在你的电脑上。</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="相关链接">
+          <a href="https://github.com/anningzxd/jianzhu" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/anningzxd/jianzhu/releases" target="_blank" rel="noopener">版本发布</a>
+          <a href="https://github.com/anningzxd/jianzhu/issues" target="_blank" rel="noopener">问题反馈</a>
+          <a href="https://github.com/anningzxd/jianzhu/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 笺注</span>
+        <span>本站由 GitHub Pages 托管</span>
+      </div>
+    </footer>
+  </body>
+</html>
