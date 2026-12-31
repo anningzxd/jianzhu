@@ -278,9 +278,9 @@ export function PopupApp() {
           title="按住标题栏可拖动浮窗"
         >
           <div className="popup-brand">
-            <span className="seal-mark small">注</span>
+            <span className="seal-mark small">笺</span>
             <div className="popup-title-wrap">
-              <span className="popup-title">古文注音</span>
+              <span className="popup-title">笺注</span>
               {req?.source_app && (
                 <span className="source-pill" title={req.window_title || req.source_app}>
                   {req.method === "clipboard" ? "剪贴板" : req.method === "uia" ? "直读" : "取词"} ·{" "}
@@ -312,7 +312,7 @@ export function PopupApp() {
 
         {!req ? (
           <div className="popup-empty">
-            <div className="empty-seal">注</div>
+            <div className="empty-seal">笺</div>
             <h2>准备就绪</h2>
             <p>在阅读器中选中古文，按下热键即可划词注音。</p>
           </div>

@@ -61,9 +61,9 @@ export function MainApp() {
     <div className="app-shell">
       <aside className="app-sidebar">
         <div className="brand">
-          <span className="seal-mark">注</span>
+          <span className="seal-mark">笺</span>
           <div className="brand-text">
-            <h1>古文注音</h1>
+            <h1>笺注</h1>
             <p>古文精读助手</p>
           </div>
         </div>

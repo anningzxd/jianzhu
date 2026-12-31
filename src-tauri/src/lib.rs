@@ -203,7 +203,7 @@ fn run_lookup(app: AppHandle, ignore_if_ours_focused: bool) {
             .unwrap_or(false);
         if popup_focused || main_focused {
             capture::log_line(&format!(
-                "hotkey ignored: 古文注音 window already has focus (popup={popup_focused}, main={main_focused}); click the reader and select text first"
+                "hotkey ignored: 笺注 window already has focus (popup={popup_focused}, main={main_focused}); click the reader and select text first"
             ));
             return;
         }
@@ -279,11 +279,11 @@ fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
     let lookup = MenuItem::with_id(app, "lookup", "取词查词（热键）", true, None::<&str>)?;
     let from_clipboard = MenuItem::with_id(app, "clipboard", "查剪贴板文字", true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let quit = MenuItem::with_id(app, "quit", "退出古文注音", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "退出笺注", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&open, &lookup, &from_clipboard, &sep, &quit])?;
 
     let mut builder = TrayIconBuilder::with_id("zhuyin-tray")
-        .tooltip("古文注音 · 选中文字后按热键")
+        .tooltip("笺注 · 选中文字后按热键")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {
@@ -1292,5 +1292,5 @@ pub fn run() {
             test_ai_cmd
         ])
         .run(tauri::generate_context!())
-        .expect("error while running 古文注音");
+        .expect("error while running 笺注");
 }

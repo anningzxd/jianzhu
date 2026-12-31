@@ -46,17 +46,17 @@ def main() -> None:
     # inner border
     draw.rounded_rectangle((seal_box[0] + 26, seal_box[1] + 26, seal_box[2] - 26, seal_box[3] - 26), radius=66, outline=(250, 236, 214, 150), width=8)
 
-    # Pinyin "zhù" above the character, placed in the paper tile? Put a small note at top of tile.
+    # Pinyin "jiān" above the character, placed in the paper tile? Put a small note at top of tile.
     font_small = ImageFont.truetype(r"C:\Windows\Fonts\georgia.ttf", 108)
     font_big = ImageFont.truetype(r"C:\Windows\Fonts\simkai.ttf", 430)
-    # zhù at top
-    label = "zhù"
+    # jiān at top
+    label = "jiān"
     bbox = draw.textbbox((0, 0), label, font=font_small)
     lw = bbox[2] - bbox[0]
     draw.text(((SIZE - lw) / 2 - bbox[0], 70), label, font=font_small, fill=(78, 65, 52, 255))
 
-    # Main glyph 注
-    glyph = "注"
+    # Main glyph 笺
+    glyph = "笺"
     bbox = draw.textbbox((0, 0), glyph, font=font_big)
     gw, gh = bbox[2] - bbox[0], bbox[3] - bbox[1]
     gx = (SIZE - gw) / 2 - bbox[0]

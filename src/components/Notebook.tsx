@@ -486,7 +486,7 @@ export function Notebook({
         )}
         {!detailError && !excerpt && !listLoading && !localLoading && (
           <div className="center-state">
-            <div className="empty-seal">注</div>
+            <div className="empty-seal">笺</div>
             <h3>{hasAny ? "从左侧选择一条摘抄" : "把读到的句子留下来"}</h3>
             <p>
               {hasAny
