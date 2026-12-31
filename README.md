@@ -10,6 +10,16 @@
 
 界面预览示例：“学而时习之，不亦说乎？”中“说”按语境读 **yuè**，并提示通“悦”。
 
+## 界面预览
+
+**划词浮窗**：在 ArcMD 中选中古文后按 `Alt+Q`，逐字拼音、通假字与词义解释随即在浮窗中呈现。
+
+![笺注划词浮窗](docs/screenshots/popup.png)
+
+**主窗口 · 摘抄本**：保存的摘抄带有逐字注音、语境解读与整句串讲，可继续补充出处、标签和笔记。
+
+![笺注主窗口摘抄本](docs/screenshots/main-window.png)
+
 ## 功能
 
 - **全局划词浮窗**：默认热键 `Alt+Q`，在设置中可改。优先用 UI Automation 读取选区与所在段落；失败时模拟 `Ctrl+C` 从剪贴板取词，并尽量还原原来的文本剪贴板。
@@ -147,6 +157,7 @@ src-tauri/                 Rust 后端
   resources/dict.sqlite    离线词典
 scripts/build_dict.py      词典构建脚本
 scripts/gen_icon.py        图标生成脚本
+docs/screenshots/          README 界面截图
 ```
 
 ### 数据流
