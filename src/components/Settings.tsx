@@ -5,10 +5,14 @@ import { Icon } from "./Icon";
 
 export function Settings({
   settings,
+  settingsError,
+  onRetrySettings,
   onSaved,
   notify,
 }: {
   settings: PublicSettings | null;
+  settingsError: string | null;
+  onRetrySettings: () => void;
   onSaved: (s: PublicSettings) => void;
   notify: (msg: string) => void;
 }) {
@@ -38,8 +42,19 @@ export function Settings({
     return (
       <div className="settings-page">
         <div className="center-state">
-          <span className="spinner dark" />
-          <p>正在读取设置…</p>
+          {settingsError ? (
+            <>
+              <p>读取设置失败：{settingsError}</p>
+              <button type="button" className="btn primary" onClick={onRetrySettings}>
+                <Icon name="refresh" size={15} /> 重试
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="spinner dark" />
+              <p>正在读取设置…</p>
+            </>
+          )}
         </div>
       </div>
     );
@@ -426,7 +441,7 @@ export function Settings({
         </div>
 
         <div className="settings-foot">
-          <span>笺注 v0.1.10</span>
+          <span>笺注 v0.1.11</span>
           <span>本地优先 · 古汉语精读工具</span>
         </div>
       </div>

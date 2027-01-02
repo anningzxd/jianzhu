@@ -21,6 +21,7 @@ function isTabKey(v: unknown): v is TabKey {
 export function MainApp() {
   const [tab, setTab] = useState<TabKey>("notebook");
   const [settings, setSettings] = useState<PublicSettings | null>(null);
+  const [settingsError, setSettingsError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
 
@@ -30,15 +31,27 @@ export function MainApp() {
     toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   }, []);
 
-  useEffect(() => {
+  const loadSettings = useCallback(() => {
+    setSettingsError(null);
     api
       .getSettings()
-      .then(setSettings)
-      .catch((e) => notify(errorMessage(e)));
+      .then((s) => {
+        setSettings(s);
+        setSettingsError(null);
+      })
+      .catch((e) => {
+        const msg = errorMessage(e);
+        setSettingsError(msg);
+        notify(msg);
+      });
+  }, [notify]);
+
+  useEffect(() => {
+    loadSettings();
     return () => {
       if (toastTimer.current) window.clearTimeout(toastTimer.current);
     };
-  }, [notify]);
+  }, [loadSettings]);
 
   useEffect(() => {
     let disposed = false;
@@ -125,7 +138,13 @@ export function MainApp() {
             <Study settings={settings} notify={notify} onGoSettings={() => setTab("settings")} />
           )}
           {tab === "settings" && (
-            <Settings settings={settings} onSaved={setSettings} notify={notify} />
+            <Settings
+              settings={settings}
+              settingsError={settingsError}
+              onRetrySettings={loadSettings}
+              onSaved={setSettings}
+              notify={notify}
+            />
           )}
         </div>
       </main>

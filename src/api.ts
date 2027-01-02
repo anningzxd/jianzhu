@@ -13,6 +13,7 @@ import type {
 } from "./types";
 
 export const api = {
+  backendReady: () => invoke<boolean>("backend_ready"),
   triggerLookup: () => invoke<void>("trigger_lookup"),
   lookupClipboard: () => invoke<void>("lookup_clipboard_cmd"),
   hidePopup: () => invoke<void>("hide_popup"),

@@ -37,8 +37,8 @@
 
 仓库的 `release/` 目录下已放置构建好的 Windows 版本（该目录被 `.gitignore` 忽略，重新构建后会更新），也可以直接前往 [GitHub Releases](https://github.com/anningzxd/jianzhu/releases) 下载：
 
-- **安装版**：`release\笺注_0.1.10_x64-setup.exe`（[GitHub 下载](https://github.com/anningzxd/jianzhu/releases/download/v0.1.10/Jianzhu_0.1.10_x64-setup.exe)）
-- **便携版**：解压 `release\笺注_0.1.10_portable.zip`，保持 `笺注.exe` 与 `dict.sqlite` 在同一目录，双击即可使用，无需安装（[GitHub 下载](https://github.com/anningzxd/jianzhu/releases/download/v0.1.10/Jianzhu_0.1.10_portable.zip)）。
+- **安装版**：`release\笺注_0.1.11_x64-setup.exe`（[GitHub 下载](https://github.com/anningzxd/jianzhu/releases/download/v0.1.11/Jianzhu_0.1.11_x64-setup.exe)）
+- **便携版**：解压 `release\笺注_0.1.11_portable.zip`，保持 `笺注.exe` 与 `dict.sqlite` 在同一目录，双击即可使用，无需安装（[GitHub 下载](https://github.com/anningzxd/jianzhu/releases/download/v0.1.11/Jianzhu_0.1.11_portable.zip)）。
 
 首次打开还没有配置 AI 接口，此时划词仍会给出本地词典读音与释义；配置 API Key 后即可启用语境校音、解词与串讲。
 

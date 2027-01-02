@@ -129,6 +129,8 @@ fn position_popup(window: &tauri::WebviewWindow) {
 }
 
 static CAPTURE_BUSY: AtomicBool = AtomicBool::new(false);
+/// Set once setup has managed `AppState`, so the frontend never invokes stateful commands too early.
+static BACKEND_READY: AtomicBool = AtomicBool::new(false);
 
 struct BusyGuard;
 impl Drop for BusyGuard {
@@ -314,6 +316,11 @@ fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
     }
     builder.build(app)?;
     Ok(())
+}
+
+#[tauri::command]
+fn backend_ready() -> bool {
+    BACKEND_READY.load(Ordering::SeqCst)
 }
 
 #[tauri::command]
@@ -1260,6 +1267,7 @@ pub fn run() {
                     let _ = gs.register(DEFAULT_HOTKEY);
                 }
             }
+            BACKEND_READY.store(true, Ordering::SeqCst);
             Ok(())
         })
         .on_window_event(|window, event| match event {
@@ -1272,6 +1280,7 @@ pub fn run() {
             _ => {}
         })
         .invoke_handler(tauri::generate_handler![
+            backend_ready,
             get_pending_lookup,
             trigger_lookup,
             lookup_clipboard_cmd,
