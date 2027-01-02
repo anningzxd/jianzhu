@@ -52,7 +52,7 @@
 - 模型名默认 `deepseek-chat`
 - 填入 API Key 后可直接点「测试连接」确认可用（无需先保存），再点击保存
 
-任何兼容 OpenAI Chat Completions 格式的服务都可以使用，例如 DeepSeek、通义千问（DashScope 兼容模式）、OpenAI 等。若模型不支持 `response_format: json_object` 或 `temperature`，程序会在收到 400/422 时自动去掉这些参数重试。
+任何兼容 OpenAI Chat Completions 格式的服务都可以使用，例如 DeepSeek、通义千问（DashScope 兼容模式）、OpenAI 等。支持 `deepseek-flash`、`deepseek-reasoner` 等推理模型：若思考过程耗尽输出长度，程序会自动提高上限重试。若模型不支持 `response_format: json_object` 或 `temperature`，程序会在收到 400/422 时自动去掉这些参数重试。
 
 ### 2. 划词查词
 
