@@ -116,6 +116,35 @@ fn status_error(status: reqwest::StatusCode, body: &str) -> String {
     }
 }
 
+fn has_reasoning_content(v: &serde_json::Value) -> bool {
+    v.pointer("/choices/0/message/reasoning_content")
+        .and_then(|c| c.as_str())
+        .map(|s| !s.trim().is_empty())
+        .unwrap_or(false)
+}
+
+/// True when the provider stopped at the output-token limit before writing any final answer.
+/// Reasoning models spend this budget on `reasoning_content` first, so `content` stays empty.
+fn truncated_without_content(body: &str) -> bool {
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(body) else {
+        return false;
+    };
+    if v.pointer("/choices/0/finish_reason").and_then(|f| f.as_str()) != Some("length") {
+        return false;
+    }
+    match v.pointer("/choices/0/message/content") {
+        None | Some(serde_json::Value::Null) => true,
+        Some(serde_json::Value::String(s)) => s.trim().is_empty(),
+        Some(serde_json::Value::Array(arr)) => arr.iter().all(|p| {
+            p.get("text")
+                .and_then(|t| t.as_str())
+                .map(|t| t.trim().is_empty())
+                .unwrap_or(true)
+        }),
+        _ => false,
+    }
+}
+
 fn extract_content(body: &str) -> Result<String, String> {
     let v: serde_json::Value =
         serde_json::from_str(body).map_err(|_| format!("AI 接口返回了无法解析的内容：{}", truncate_chars(body, 180)))?;
@@ -137,7 +166,45 @@ fn extract_content(body: &str) -> Result<String, String> {
     if let Some(err) = v.pointer("/error/message").and_then(|e| e.as_str()) {
         return Err(format!("AI 接口报错：{}", truncate_chars(err, 240)));
     }
+    if v.pointer("/choices/0/finish_reason").and_then(|f| f.as_str()) == Some("length") {
+        return Err(if has_reasoning_content(&v) {
+            "AI 的思考过程用尽了输出长度上限，未能生成最终回答。请重试，或在设置中换用非推理模型。".to_string()
+        } else {
+            "AI 输出达到长度上限，未能生成完整回答。请重试或缩短选区。".to_string()
+        });
+    }
     Err("AI 返回内容为空。".to_string())
+}
+
+const ANALYSIS_MAX_TOKENS: u64 = 8192;
+const ANALYSIS_RETRY_MAX_TOKENS: u64 = 32768;
+
+async fn send_analysis_request(
+    client: &reqwest::Client,
+    cfg: &AiConfig,
+    mut body: serde_json::Value,
+) -> Result<(reqwest::StatusCode, String), String> {
+    let (mut status, mut resp_text) = send_chat(client, cfg, body.clone()).await?;
+    // Some OpenAI-compatible providers/models reject response_format or temperature.
+    if status.as_u16() == 400 || status.as_u16() == 422 {
+        if let Some(obj) = body.as_object_mut() {
+            obj.remove("response_format");
+            obj.remove("temperature");
+        }
+        let retry = send_chat(client, cfg, body.clone()).await?;
+        status = retry.0;
+        resp_text = retry.1;
+    }
+    // Some models cap max_tokens below 8192; fall back to the old conservative budget.
+    if status.as_u16() == 400 || status.as_u16() == 422 {
+        if let Some(obj) = body.as_object_mut() {
+            obj.insert("max_tokens".to_string(), serde_json::json!(2600));
+        }
+        let retry = send_chat(client, cfg, body).await?;
+        status = retry.0;
+        resp_text = retry.1;
+    }
+    Ok((status, resp_text))
 }
 
 pub async fn analyze_with_ai(
@@ -155,23 +222,27 @@ pub async fn analyze_with_ai(
             {"role": "user", "content": user}
         ],
         "temperature": 0.2,
-        "max_tokens": 2600,
+        "max_tokens": ANALYSIS_MAX_TOKENS,
         "response_format": {"type": "json_object"},
         "stream": false
     });
-    let (status, resp_text) = send_chat(client, cfg, body.clone()).await?;
-    let (status, resp_text) = if status.is_success() {
-        (status, resp_text)
-    } else if status.as_u16() == 400 || status.as_u16() == 422 {
-        // Some OpenAI-compatible providers/models reject response_format or temperature.
+    let (mut status, mut resp_text) = send_analysis_request(client, cfg, body.clone()).await?;
+    // Reasoning models (e.g. deepseek-flash/deepseek-reasoner) may spend the whole budget on
+    // reasoning_content and leave the final content empty. Retry once with a much larger budget.
+    if status.is_success()
+        && truncated_without_content(&resp_text)
+        && body.pointer("/max_tokens").is_some()
+    {
         if let Some(obj) = body.as_object_mut() {
-            obj.remove("response_format");
-            obj.remove("temperature");
+            obj.insert(
+                "max_tokens".to_string(),
+                serde_json::json!(ANALYSIS_RETRY_MAX_TOKENS),
+            );
         }
-        send_chat(client, cfg, body).await?
-    } else {
-        (status, resp_text)
-    };
+        let retry = send_analysis_request(client, cfg, body).await?;
+        status = retry.0;
+        resp_text = retry.1;
+    }
     if !status.is_success() {
         return Err(status_error(status, &resp_text));
     }
@@ -331,5 +402,22 @@ mod tests {
         assert!(a.char_readings.is_empty());
         assert!(a.terms.is_empty());
         assert!(a.warning.is_some());
+    }
+
+    #[test]
+    fn detects_reasoning_truncated_without_content() {
+        let body = r#"{"choices":[{"finish_reason":"length","message":{"role":"assistant","content":"","reasoning_content":"thinking..."}}]}"#;
+        assert!(truncated_without_content(body));
+        let err = extract_content(body).unwrap_err();
+        assert!(err.contains("思考过程"));
+    }
+
+    #[test]
+    fn does_not_retry_normal_empty_or_complete_response() {
+        let empty = r#"{"choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"","reasoning_content":""}}]}"#;
+        assert!(!truncated_without_content(empty));
+        assert_eq!(extract_content(empty).unwrap_err(), "AI 返回内容为空。");
+        let complete = r#"{"choices":[{"finish_reason":"length","message":{"role":"assistant","content":"{\"ok\":1}"}}]}"#;
+        assert!(!truncated_without_content(complete));
     }
 }

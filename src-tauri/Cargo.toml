@@ -1,6 +1,6 @@
 [package]
 name = "zhuyin"
-version = "0.1.9"
+version = "0.1.10"
 description = "笺注 — 本地划词注音与精读摘抄工具"
 authors = ["zhuyin"]
 edition = "2021"

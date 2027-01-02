@@ -426,7 +426,7 @@ export function Settings({
         </div>
 
         <div className="settings-foot">
-          <span>笺注 v0.1.9</span>
+          <span>笺注 v0.1.10</span>
           <span>本地优先 · 古汉语精读工具</span>
         </div>
       </div>
